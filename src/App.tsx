@@ -15,6 +15,15 @@ export function App() {
 
   useEffect(() => savePlan(plan), [plan])
 
+  // Only the hosted app has logins; locally the name is null.
+  const [userName, setUserName] = useState<string | null>(null)
+  useEffect(() => {
+    fetch('/api/me')
+      .then((r) => r.json())
+      .then((me: { name: string | null }) => setUserName(me.name))
+      .catch(() => {})
+  }, [])
+
   const update = (patch: Partial<Plan>) => setPlan((p) => ({ ...p, ...patch }))
 
   /** Real products need new volatilities and correlations, because currency risk changes. */
@@ -49,17 +58,24 @@ export function App() {
     <div className="page">
       <header>
         <h1>Investment simulator</h1>
-        <button
-          type="button" className="quiet"
-          onClick={() => {
-            if (confirm('Replace all inputs with the starting example?')) {
-              const fresh = defaultPlan()
-              latestCurrency.current = fresh.currency
-              setNotice(null)
-              setPlan(fresh)
-            }
-          }}
-        >Reset inputs</button>
+        <div className="account">
+          <button
+            type="button" className="quiet"
+            onClick={() => {
+              if (confirm('Replace all inputs with the starting example?')) {
+                const fresh = defaultPlan()
+                latestCurrency.current = fresh.currency
+                setNotice(null)
+                setPlan(fresh)
+              }
+            }}
+          >Reset inputs</button>
+          {userName && (
+            <form method="post" action="/logout">
+              <button className="quiet">Log out {userName}</button>
+            </form>
+          )}
+        </div>
       </header>
       <div className="columns">
         <div className="inputs">

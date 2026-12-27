@@ -13,7 +13,8 @@
     "serve": "node server/index.ts",
     "test": "vitest run",
     "bench": "node tests/bench.ts",
-    "lint": "oxlint src server tests"
+    "lint": "oxlint src server tests",
+    "access": "node server/newAccess.ts"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.0",

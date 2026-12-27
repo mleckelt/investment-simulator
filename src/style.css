@@ -45,6 +45,7 @@ h2 { font-size: 16px; font-weight: 650; }
 
 .page { max-width: 1480px; margin: 0 auto; padding: 20px 28px 64px; }
 header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.account { display: flex; gap: 20px; }
 .columns { display: grid; grid-template-columns: 384px minmax(0, 1fr); gap: 48px; }
 .inputs section { padding: 20px 0 24px; border-bottom: 1px solid var(--grid); }
 .inputs section:last-child { border-bottom: 0; }

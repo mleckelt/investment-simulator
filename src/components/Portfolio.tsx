@@ -14,7 +14,7 @@ export async function fetchProduct(query: string, base: Currency): Promise<Produ
   } catch {
     throw new Error('The server is not responding. Try again in a minute.')
   }
-  if (res.status === 401) throw new Error('Your login has expired. Reload the page and enter the password again.')
+  if (res.status === 401) throw new Error('Your login has expired. Reload the page to log in again.')
   const body = (await res.json().catch(() => ({}))) as Product & { error?: string }
   if (!res.ok) throw new Error(body.error ?? 'The lookup failed.')
   return body

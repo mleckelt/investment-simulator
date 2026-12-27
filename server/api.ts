@@ -36,7 +36,9 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse): Prom
   }
   const query = params.get('q')?.trim() ?? ''
   const base = params.get('base') as Currency
-  if (path !== '/api/lookup') send(404, { error: 'Unknown endpoint.' })
+  // Without a login there is nobody to name; the hosted app answers this itself.
+  if (path === '/api/me') send(200, { name: null })
+  else if (path !== '/api/lookup') send(404, { error: 'Unknown endpoint.' })
   else if (!/^[\p{L}\p{N} .=^&-]{1,40}$/u.test(query)) send(400, { error: 'Enter an ISIN, WKN or ticker.' })
   else if (!CURRENCIES.includes(base)) send(400, { error: 'Unsupported currency.' })
   else {

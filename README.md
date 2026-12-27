@@ -65,21 +65,31 @@ for a day. These sources can change without notice; if one fails, enter the valu
 `render.yaml` describes the whole setup, and the free plan is enough because simulations
 run in each visitor's browser.
 
-1. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint** and
+1. Create a personal access code for each person: `npm run access -- anna ben`. It prints
+   the codes to send out and one `name:…` line per person for Render.
+2. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint** and
    connect this GitHub repository.
-2. Confirm with **Apply**. Render builds the app and generates a password.
-3. Open the service, go to **Environment**, and copy `APP_PASSWORD`.
-4. Send people the `onrender.com` address and, separately, the password. The user name can be
-   anything.
+3. Paste the `name:…` lines as the value of `APP_USERS` and confirm with **Apply**.
+4. Send each person the `onrender.com` address and, separately, their code.
 
-To lock everyone out, change `APP_PASSWORD` there. Each push to `main` deploys again. After 15
-minutes without visitors the free plan pauses the app, and the next visit takes about a minute.
+To change who has access, open the service in Render, go to **Environment** and edit
+`APP_USERS`, one line per person. Saving restarts the app:
+
+- **Add someone:** run `npm run access -- name` and add the new line.
+- **Remove someone:** delete their line. That also ends their open sessions.
+- **Lost code:** create a new one and replace the line.
+
+Each push to `main` deploys again. After 15 minutes without visitors the free plan pauses the
+app, and the next visit takes about a minute.
 
 How it is protected:
 
-- Without `APP_PASSWORD` the server only listens on this computer, and on Render it refuses to
-  start. Passwords need at least 16 characters.
-- Every page and lookup needs the password. Only `/healthz` is open, and it just says "ok".
+- Without `APP_USERS` the server only listens on this computer, and on Render it refuses to
+  start.
+- Every page and lookup needs a login, which lasts 30 days per browser. Only the login page
+  and `/healthz` are open.
+- Codes have 100 random bits, and Render only stores their hashes.
+- Render's log shows who logged in and when, and failed attempts.
 - Visitors' plans stay in their own browser. The server only sees product identifiers.
 - Only files from the build are served. A strict content security policy blocks outside code.
 - Lookups are limited to 30 a minute in total, to avoid being blocked by the data sources.

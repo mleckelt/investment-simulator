@@ -9,5 +9,6 @@ services:
     startCommand: npm run serve
     healthCheckPath: /healthz
     envVars:
-      - key: APP_PASSWORD
-        generateValue: true
+      # People with access. Render asks for the value; create it with: npm run access -- name
+      - key: APP_USERS
+        sync: false

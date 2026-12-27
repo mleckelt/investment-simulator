@@ -13,7 +13,7 @@ export function useSimulation(input: SimInput | null) {
 
   useEffect(() => {
     if (!crossOriginIsolated) {
-      setError('This page needs shared memory. Open it through npm start or npm run dev, at localhost.')
+      setError('The simulation cannot start here. Open the page over HTTPS or at localhost, in a current browser.')
       return
     }
     const pool = new SimulationPool()

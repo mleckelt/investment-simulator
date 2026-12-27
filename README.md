@@ -9,7 +9,7 @@ npm install
 npm start        # builds and opens a server on http://localhost:5180
 ```
 
-Needs Node 22.18 or newer. Use `PORT=5181 npm start` if the port is taken.
+Needs Node 22.18 to 26. Use `PORT=5181 npm start` if the port is taken.
 
 ## Inputs
 
@@ -60,6 +60,30 @@ for a day. These sources can change without notice; if one fails, enter the valu
   for others, `server/wknTable.ts` lists common funds. Otherwise search by ISIN.
 - Exchange rate history starts in 2003, which limits histories in a foreign currency.
 
+## Sharing it on Render
+
+`render.yaml` describes the whole setup, and the free plan is enough because simulations
+run in each visitor's browser.
+
+1. In the [Render dashboard](https://dashboard.render.com), choose **New > Blueprint** and
+   connect this GitHub repository.
+2. Confirm with **Apply**. Render builds the app and generates a password.
+3. Open the service, go to **Environment**, and copy `APP_PASSWORD`.
+4. Send people the `onrender.com` address and, separately, the password. The user name can be
+   anything.
+
+To lock everyone out, change `APP_PASSWORD` there. Each push to `main` deploys again. After 15
+minutes without visitors the free plan pauses the app, and the next visit takes about a minute.
+
+How it is protected:
+
+- Without `APP_PASSWORD` the server only listens on this computer, and on Render it refuses to
+  start. Passwords need at least 16 characters.
+- Every page and lookup needs the password. Only `/healthz` is open, and it just says "ok".
+- Visitors' plans stay in their own browser. The server only sees product identifiers.
+- Only files from the build are served. A strict content security policy blocks outside code.
+- Lookups are limited to 30 a minute in total, to avoid being blocked by the data sources.
+
 ## Development
 
 ```sh
@@ -75,4 +99,4 @@ node tests/live.ts IE00B4L5Y983 A2PKXG   # manual check against the live sources
   isolation headers, which both servers set.
 - Each path has its own random stream, so results do not depend on the number of cores and
   charts do not jitter when an input changes.
-- `server/` handles product lookups and serves the built app, on localhost only.
+- `server/` handles product lookups and serves the built app.
